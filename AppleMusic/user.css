@@ -698,6 +698,37 @@ button[aria-checked="true"] svg,
   background-color: transparent !important;
   box-shadow: none !important;
 }
+/* Spicy Lyrics' notices (terms at startup, what's new) put role="dialog" on the card itself: the rule above
+   turned its heading, text and buttons row into glass boxes of their own. The card is the sheet, its parts
+   stay clear, and its purple colour set follows the scheme. */
+.sl-notice[role="dialog"] {
+  --sl-field: transparent;
+  --sl-field-deep: rgba(var(--spice-rgb-text), 0.06);
+  --sl-tint: rgba(var(--spice-rgb-text), 0.10);
+  --sl-ink: var(--spice-text);
+  --sl-ink-muted: var(--spice-subtext);
+  --sl-cta: var(--am-accent);
+  --sl-cta-ink: #fff;
+  background: var(--am-glass-sheet) !important;
+  background-image: var(--am-sheen) !important;
+  -webkit-backdrop-filter: var(--am-blur-sheet);
+  backdrop-filter: var(--am-blur-sheet);
+  border: 1px solid var(--am-glass-edge);
+  border-radius: var(--am-radius-l);
+  box-shadow: var(--am-rim), 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+.sl-notice[role="dialog"] > div {
+  background: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-radius: inherit !important;
+  box-shadow: none;
+}
+.sl-notice .sl-notice-button--primary:hover {
+  background-color: var(--am-accent);
+  filter: brightness(1.12);
+}
 /* A backdrop-filter on a menu traps its sub-menus (Add to playlist...) inside it, clipped
    and scrolling. Menus blur through a pseudo-element instead, which traps nothing. */
 [role="menu"], [data-tippy-root] [role="menu"], .main-contextMenu-menu {

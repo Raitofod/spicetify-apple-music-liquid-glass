@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.10
+### Fixed
+- Spicy Lyrics' notices (the terms shown at startup, among others) were a purple card with glass boxes inside it: the heading, the text and the buttons row each got a frame of their own, and the text touched their edge. The notice is one glass sheet now, like the other dialogs, in the scheme's colours, with the accent on its main button.
+
 ## v1.4.9
 ### Fixed
 - Right-click and "..." menus had lost their blur since Spotify 1.3.10: the page showed through them sharp and hard to read (#5). Spotify now puts a scroll shadow and a drop-shadow filter on its menus, which hid the theme's blur. The menus are frosted glass again, with the same transparency as before.
