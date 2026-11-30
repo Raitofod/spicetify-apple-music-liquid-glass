@@ -184,8 +184,7 @@ html, body, .encore-dark-theme, .encore-light-theme, .encore-base-set,
 #global-nav-bar .main-globalNav-navLink,
 #global-nav-bar .custom-navlink,
 #global-nav-bar .main-globalNav-historyButtons,
-#global-nav-bar > div:first-of-type > div > div:not(:empty):not(.custom-navlinks-scrollable_container),
-#global-nav-bar .main-actionButtons,
+#global-nav-bar .am-history,
 #global-nav-bar .am-actions,
 #global-nav-bar form[role="search"] input {
   background: var(--am-glass-ctl) !important;
@@ -193,6 +192,15 @@ html, body, .encore-dark-theme, .encore-light-theme, .encore-base-set,
   backdrop-filter: var(--am-blur);
   box-shadow: var(--am-rim), 0 4px 14px rgba(0, 0, 0, 0.18);
   border: 1px solid var(--am-glass-edge) !important;
+}
+/* The box holding the profile photo is never a capsule: on some macOS builds it matched the capsules' old
+   rules and drew a second capsule around the bell / friends one (#7) */
+#global-nav-bar .am-avatar-box {
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 /* Spicetify's custom links (Marketplace) sit in a scroller exactly as big as the button, which clipped the
    round button into a square when it grew on hover, and cut its shadow. The scroller and its frame get
@@ -215,8 +223,7 @@ html, body, .encore-dark-theme, .encore-light-theme, .encore-base-set,
 }
 /* Back / forward / theme buttons and the bell / friends buttons share a capsule each */
 #global-nav-bar .main-globalNav-historyButtons,
-#global-nav-bar > div:first-of-type > div > div:not(:empty):not(.custom-navlinks-scrollable_container),
-#global-nav-bar .main-actionButtons,
+#global-nav-bar .am-history,
 #global-nav-bar .am-actions {
   box-sizing: border-box;
   align-self: center;
@@ -229,7 +236,7 @@ html, body, .encore-dark-theme, .encore-light-theme, .encore-base-set,
   gap: 0;
 }
 #global-nav-bar .main-globalNav-historyButtons,
-#global-nav-bar > div:first-of-type > div > div:not(:empty):not(.custom-navlinks-scrollable_container) {
+#global-nav-bar .am-history {
   margin-left: -4px;
   /* Beats the gap and padding Spicetify sets inline on Windows (and can't set on macOS) */
   gap: 0 !important;

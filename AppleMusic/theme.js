@@ -174,6 +174,7 @@
   // [dark button, dark hover, light button, light hover, text on the accent (white when absent)]
   const ACCENTS = {Red:["FA2D48","FF4F7B","FA2D48","E0203E"], Pink:["FF375F","FF6482","FF2D55","E0204A"], Orange:["FF9F0A","FFB340","FF9500","E08600","1C1C1E"], Blue:["0A84FF","409CFF","007AFF","0062CC"], Purple:["BF5AF2","DA8FFF","AF52DE","9640C4"], Green:["30D158","5DE07F","34C759","28A745","1C1C1E"]};
   const KEY = "am-scheme";
+  const VERSION = "1.4.11";
   const SUN = '<svg role="img" height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="3"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.1 3.1l1.4 1.4M11.5 11.5l1.4 1.4M3.1 12.9l1.4-1.4M11.5 4.5l1.4-1.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/></svg>';
   const MOON = '<svg role="img" height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M6.2 1.5A6.5 6.5 0 1 0 14.5 9.8 5.2 5.2 0 0 1 6.2 1.5z"/></svg>';
   // The current accent as a drop of colour lit from the top left, like the glass
@@ -255,6 +256,20 @@
   // back / forward capsule on the left; the accent dot leads the bell / friends capsule on the right.
   const LEFT = "#global-nav-bar > div:first-of-type > div > div:not(:empty):not(.custom-navlinks-scrollable_container)";
   const RIGHT = "#global-nav-bar > div:last-of-type > div:first-child > div:first-child";
+  // The capsules are drawn on the boxes tagged here, never on a place in the bar: on some macOS builds a place
+  // also matched the box holding the profile photo, which became a second capsule around the first (#7).
+  // The back / forward capsule: the first box of buttons by its place that holds neither the search nor the photo.
+  function tagHistory() {
+    const box = document.querySelector("#global-nav-bar .main-globalNav-historyButtons")
+      || [...document.querySelectorAll(LEFT)].find((el) => el.querySelector(":scope > button")
+        && !el.querySelector('form, input, [data-testid="user-widget-link"]'));
+    tagOnly("am-history", box);
+    return box;
+  }
+  function tagOnly(cls, box) {
+    document.querySelectorAll("#global-nav-bar ." + cls).forEach((b) => { if (b !== box) b.classList.remove(cls); });
+    box?.classList.add(cls);
+  }
   // The bell / friends capsule is found from the profile button, which has a test id everywhere: the nearest
   // box of buttons before it. Its depth in the bar differs on some macOS builds, where the place alone landed
   // on the box holding the profile photo too, and the photo broke out of the capsule (#7).
@@ -269,10 +284,15 @@
   }
   function tagActions() {
     const box = findActions();
-    if (box && !box.classList.contains("am-actions")) {
-      document.querySelectorAll("#global-nav-bar .am-actions").forEach((b) => b.classList.remove("am-actions"));
-      box.classList.add("am-actions");
+    tagOnly("am-actions", box);
+    // The boxes holding both the capsule and the photo stay clear, whatever a Spotify class or a place makes of them
+    const holders = [];
+    const avatar = document.querySelector('#global-nav-bar [data-testid="user-widget-link"]');
+    for (let el = avatar?.parentElement; box && el && el.id !== "global-nav-bar"; el = el.parentElement) {
+      if (el.contains(box)) holders.push(el);
     }
+    document.querySelectorAll("#global-nav-bar .am-avatar-box").forEach((b) => { if (!holders.includes(b)) b.classList.remove("am-avatar-box"); });
+    holders.forEach((el) => el.classList.add("am-avatar-box"));
     return box;
   }
   let switcher, switchTip, dot, dotTip;
@@ -282,22 +302,22 @@
     b.onclick = onclick;
     return [b, window.Spicetify?.Tippy?.(b, { content: "", ...Spicetify.TippyProps })];
   }
-  function dress(b, tip, like, label, icon) {
+  function dress(b, tip, like, label, icon, tipText = label) {
     b.className = like.className;
     b.setAttribute("aria-label", label);
-    if (tip) tip.setContent(label); else b.title = label;
+    if (tip) tip.setContent(tipText); else b.title = tipText;
     // Same icon wrapper as the button it sits next to, so it gets its size and spacing
     const wrap = like.firstElementChild?.tagName === "SPAN" ? like.firstElementChild.className : "";
     b.innerHTML = wrap ? `<span aria-hidden="true" class="${wrap}">${icon}</span>` : icon;
   }
   function placeButtons() {
     const right = tagActions();
+    const left = tagHistory();
     if (!base) {
       switcher?.remove();
       dot?.remove();
       return;
     }
-    const left = document.querySelector(LEFT);
     const arrow = left?.querySelector(":scope > button");
     if (arrow) {
       if (!switcher) [switcher, switchTip] = makeButton("am-scheme-switch", () => { const to = mode === "Dark" ? "Light" : "Dark"; apply(to, accents[to] || accent); placeButtons(); });
@@ -307,7 +327,8 @@
     const bell =right?.querySelector(":scope > button:not(#am-accent-switch)");
     if (bell) {
       if (!dot) [dot, dotTip] = makeButton("am-accent-switch", (e) => { e.stopPropagation(); picker ? closePicker() : openPicker(); });
-      dress(dot, dotTip, bell, "Accent colour", DOT);
+      // The theme's version rides on the dot's tooltip, for bug reports
+      dress(dot, dotTip, bell, "Accent colour", DOT, "Accent colour · v" + VERSION);
       dot.setAttribute("aria-haspopup", "true");
       dot.setAttribute("aria-expanded", picker ? "true" : "false");
       if (dot.parentElement !== right || right.firstElementChild !== dot) right.prepend(dot);
@@ -376,7 +397,8 @@
   let placing = false;
   new MutationObserver(() => {
     const lost = base ? !switcher?.isConnected || !dot?.isConnected : false;
-    if ((lost || !document.querySelector("#global-nav-bar .am-actions")) && !placing) {
+    const untagged = !document.querySelector("#global-nav-bar .am-actions") || !document.querySelector("#global-nav-bar .am-history");
+    if ((lost || untagged) && !placing) {
       placing = true;
       setTimeout(() => { placing = false; placeButtons(); }, 50);
     }

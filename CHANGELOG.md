@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.11
+### New
+- The theme's version shows in the accent dot's tooltip ("Accent colour · v1.4.11"), to check which one you run when reporting a bug.
+
+### Fixed
+- macOS: a second capsule still went round the bell / friends capsule and the profile photo (#7). Spotify's class name for that capsule lands on the box holding the photo on some macOS builds. The two capsules are no longer found from Spotify's class names or from their place in the bar: the theme tags them from the buttons they hold, and the box holding the photo is always kept clear.
+
 ## v1.4.10
 ### Fixed
 - Spicy Lyrics' notices (the terms shown at startup, among others) were a purple card with glass boxes inside it: the heading, the text and the buttons row each got a frame of their own, and the text touched their edge. The notice is one glass sheet now, like the other dialogs, in the scheme's colours, with the accent on its main button.
