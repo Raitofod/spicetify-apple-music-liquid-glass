@@ -203,9 +203,15 @@ Yes. The macOS build of Spotify uses different internal class names, so the them
 </details>
 
 <details>
+<summary><b>Which version of the theme do I have?</b></summary>
+<br>
+Hover the coloured accent dot, first in the bell / friends capsule of the top bar: its tooltip reads "Accent colour · v1.4.11". If it shows no version, you run a version older than v1.4.11. Update from the Marketplace, or pull the repository and run <code>spicetify apply</code>. The latest version is on the <a href="https://github.com/Raitofod/spicetify-apple-music-liquid-glass/releases/latest">releases page</a>.
+</details>
+
+<details>
 <summary><b>Spotify updated and the theme looks broken.</b></summary>
 <br>
-A Spotify update removes Spicetify's changes: run <code>spicetify backup apply</code> to bring them back. Spotify also renames its internal classes often, so parts of the look can break. Update the theme from the Marketplace, and if something still looks wrong, <a href="https://github.com/Raitofod/spicetify-apple-music-liquid-glass/issues/new/choose">open an issue</a> with your Spotify and Spicetify versions.
+A Spotify update removes Spicetify's changes: run <code>spicetify backup apply</code> to bring them back. Spotify also renames its internal classes often, so parts of the look can break. Update the theme from the Marketplace, and if something still looks wrong, <a href="https://github.com/Raitofod/spicetify-apple-music-liquid-glass/issues/new/choose">open an issue</a> with the theme's version and your Spotify and Spicetify versions.
 </details>
 
 <details>
@@ -252,7 +258,7 @@ The glass is plain CSS: a translucent tint, a light `backdrop-filter` blur and a
 
 ## Feedback
 
-Found a bug, or have an idea? [Open an issue](https://github.com/Raitofod/spicetify-apple-music-liquid-glass/issues/new/choose), with a screenshot and your system if you can. See the [changelog](CHANGELOG.md) for what's new.
+Found a bug, or have an idea? [Open an issue](https://github.com/Raitofod/spicetify-apple-music-liquid-glass/issues/new/choose), with a screenshot, your system and the theme's version (in the accent dot's tooltip) if you can. See the [changelog](CHANGELOG.md) for what's new.
 
 <div align="center">
 <br>

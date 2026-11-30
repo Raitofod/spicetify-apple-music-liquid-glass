@@ -24,6 +24,14 @@ body:
     validations:
       required: true
   - type: input
+    id: theme-version
+    attributes:
+      label: Theme version
+      description: Hover the coloured accent dot, first in the bell / friends capsule of the top bar. Its tooltip reads "Accent colour · v1.4.11". Shown since v1.4.11; if your tooltip has no version, you run an older one, so please update first.
+      placeholder: v1.4.11
+    validations:
+      required: true
+  - type: input
     id: versions
     attributes:
       label: Spotify and Spicetify versions
