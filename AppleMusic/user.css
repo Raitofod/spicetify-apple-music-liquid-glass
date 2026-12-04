@@ -1046,8 +1046,14 @@ main [style*="--background-color"] {
 }
 [data-testid="entity-header"] > div[style*="background-color"],
 [data-testid="entity-header"] > div[class*=" "],
-section[data-testid$="-page"] > div[style*="background-color"] {
+section[data-testid$="-page"] > div[style*="background-color"],
+[data-testid="entity-header"] + div[style*="background-color"],
+.main-actionBarBackground-background {
   background: transparent !important;
+}
+/* Profile header: the separator span holds its own "•", and an older rule for its class adds a second one */
+[data-testid="entity-header"] .main-entityHeader-divider[data-separator]::before {
+  content: none;
 }
 
 /* Artist-coloured backdrop behind the hero and action-bar wash: page colour, no tinted gradient */

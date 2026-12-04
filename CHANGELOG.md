@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.12
+### Fixed
+- Profile page: a tinted band ran under the header, behind the settings and "..." buttons, and in the Light scheme it was dark, with those buttons nearly invisible on it (#8). The band is gone: the page colour runs on from the header, in Dark and Light.
+- Profile page: on some builds the stats line showed two dots between each item ("• •"). It shows one.
+
 ## v1.4.11
 ### New
 - The theme's version shows in the accent dot's tooltip ("Accent colour · v1.4.11"), to check which one you run when reporting a bug.
