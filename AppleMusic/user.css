@@ -1048,7 +1048,9 @@ main [style*="--background-color"] {
 [data-testid="entity-header"] > div[class*=" "],
 section[data-testid$="-page"] > div[style*="background-color"],
 [data-testid="entity-header"] + div[style*="background-color"],
-.main-actionBarBackground-background {
+.main-actionBarBackground-background,
+/* Same band when Spotify's dynamic colours are on: a gradient drawn from variables, no background-color */
+.playlist-playlist-actionBarBackground-background {
   background: transparent !important;
 }
 /* Profile header: the separator span holds its own "•", and an older rule for its class adds a second one */

@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.13
+### Fixed
+- Profile page: the tinted band under the header was still there for accounts with Spotify's dynamic colours on (#8). Spotify then draws the band another way, with a gradient built from the header's colour, which v1.4.12 did not cover. It is gone too now, on every page that has it, in Dark and Light.
+
 ## v1.4.12
 ### Fixed
 - Profile page: a tinted band ran under the header, behind the settings and "..." buttons, and in the Light scheme it was dark, with those buttons nearly invisible on it (#8). The band is gone: the page colour runs on from the header, in Dark and Light.
