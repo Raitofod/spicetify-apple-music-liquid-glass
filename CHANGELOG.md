@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.14
+### Fixed
+- Artist discography (list view): the line under each release ("Album • 2025 • 30 songs") was white on white in the Light scheme. It takes the scheme's text colour now, with a single dot between its items.
+- "Add to playlist" sheet: hovering "Done" turned the black button white, white text on white, in the Light scheme. The button stays dark on hover, a touch softer. Lyrics' "Sync" button gets the same fix.
+- Full-screen view: Lyrics' "Sync" button (shown once you scroll the lyrics) sat behind the player capsule. It floats above it now, as it already did in the Lyrics page.
+- macOS (Spotify 1.3.13): Spicetify 2.46.7 has no macOS name for the classes of the header band (#8, dynamic colours on) and of the header's separators, so on the latest Mac build the band could come back and the profile showed "• •" again. Both are found without class names now, on every platform.
+
 ## v1.4.13
 ### Fixed
 - Profile page: the tinted band under the header was still there for accounts with Spotify's dynamic colours on (#8). Spotify then draws the band another way, with a gradient built from the header's colour, which v1.4.12 did not cover. It is gone too now, on every page that has it, in Dark and Light.
